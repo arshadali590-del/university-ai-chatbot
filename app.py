@@ -352,16 +352,13 @@ if prompt:
                         "sources": sources
                     })
 
-                except Exception:
+               except Exception as e:
 
-                    answer = (
-                        "Sorry, the AI service is temporarily "
-                        "unavailable. Please try again."
-                    )
+    answer = f"Gemini Error: {str(e)}"
 
-                    st.error(answer)
+    st.error(answer)
 
-                    st.session_state.messages.append({
-                        "role": "assistant",
-                        "content": answer
-                    })
+    st.session_state.messages.append({
+        "role": "assistant",
+        "content": answer
+    })
