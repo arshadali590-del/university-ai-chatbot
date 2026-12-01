@@ -316,11 +316,9 @@ if "pending_question" in st.session_state:
 if prompt:
 
     if not prompt.strip():
-
         st.warning("Please enter a question.")
 
     else:
-
         st.session_state.messages.append({
             "role": "user",
             "content": prompt
@@ -330,19 +328,15 @@ if prompt:
             st.markdown(prompt)
 
         with st.chat_message("assistant"):
-
             with st.spinner("Searching university information..."):
 
                 try:
-
                     answer, sources = generate_answer(prompt)
 
                     st.markdown(answer)
 
                     if sources:
-
                         with st.expander("View information sources"):
-
                             for source in sources:
                                 st.write("📄", source)
 
@@ -352,13 +346,13 @@ if prompt:
                         "sources": sources
                     })
 
-               except Exception as e:
+                except Exception as e:
 
-    answer = f"Gemini Error: {str(e)}"
+                    answer = f"Gemini Error: {str(e)}"
 
-    st.error(answer)
+                    st.error(answer)
 
-    st.session_state.messages.append({
-        "role": "assistant",
-        "content": answer
-    })
+                    st.session_state.messages.append({
+                        "role": "assistant",
+                        "content": answer
+                    })
