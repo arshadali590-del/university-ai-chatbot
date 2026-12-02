@@ -40,7 +40,7 @@ if not API_KEY:
 
 client = genai.Client(api_key=API_KEY)
 
-MODEL_NAME = "gemini-3.8-flash"
+MODEL_NAME = "gemini-1.5-flash"
 
 # -----------------------------
 # LOAD KNOWLEDGE BASE
